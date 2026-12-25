@@ -1,0 +1,33 @@
+seed: 42
+device: auto
+deterministic: true
+num_threads: 1
+
+data:
+  test_size: 0.2
+  val_size: 0.2
+  normalize: true
+  num_workers: 0
+
+model:
+  input_dim: 64
+  hidden_dims: [128, 64]
+  num_classes: 10
+  dropout: 0.0
+
+training:
+  epochs: 20
+  batch_size: 64
+  learning_rate: 0.001
+  weight_decay: 0.0
+  optimizer: adam
+  gradient_accumulation_steps: 1
+  checkpoint_path: results/checkpoints/model.pt
+  metrics_path: results/train_metrics.json
+
+inference:
+  batch_size: 64
+  warmup_iterations: 50
+  measurement_iterations: 2000
+  repetitions: 5
+  results_dir: results
