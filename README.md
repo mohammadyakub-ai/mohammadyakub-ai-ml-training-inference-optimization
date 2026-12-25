@@ -231,6 +231,30 @@ Observations from this run:
   absolute logit difference between single-sample and batched was `3.8e-06`,
   within the `1e-4` tolerance; inference-mode batch logits matched exactly.
 
+### Performance Charts
+
+All charts are generated from the measured JSON results above.
+
+**Training time by batch size**
+
+![Training time by batch size](results/training_time_by_batch_size.png)
+
+**Training throughput comparison**
+
+![Training throughput comparison](results/training_throughput_comparison.png)
+
+**Inference latency comparison**
+
+![Inference latency comparison](results/inference_latency_comparison.png)
+
+**Inference throughput comparison**
+
+![Inference throughput comparison](results/inference_throughput_comparison.png)
+
+**Memory usage comparison**
+
+![Memory usage comparison](results/memory_usage_comparison.png)
+
 ### Generated Outputs
 
 `results/` contains:
