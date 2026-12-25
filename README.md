@@ -26,6 +26,26 @@ numerical consistency, and exports machine-readable results and plots.
 - Pytest suite covering data, model, training, checkpointing, inference,
   metrics, and benchmark result/plot handling.
 
+## Results at a Glance
+
+Measured on a CPU-only 12th Gen Intel Core i5-1240P with one PyTorch thread
+(seed 42; full tables, methodology, and limitations in
+[Measured Results](#measured-results)):
+
+- **Training batch-size sweep:** increasing batch size from 16 to 128 reduced
+  full-fit time from 1.3829 ± 0.0061 s to 0.3448 ± 0.0148 s and raised
+  throughput from 17,619.0 to 79,122.3 samples/s, while validation accuracy at
+  20 epochs decreased from 98.26% to 95.49%.
+- **Gradient accumulation:** matched the validation accuracy of the equivalent
+  standard large batch (96.88% for effective batch 64; 95.49% for effective
+  batch 128) but was slower on CPU (e.g., 0.6374 s vs 0.4825 s at effective
+  batch 64).
+- **Inference:** batched inference reached 1,103,852.1 samples/s vs 40,579.2
+  samples/s for single-sample inference (27.20× throughput), with all
+  strategies achieving 97.50% test accuracy. `torch.inference_mode()` showed no
+  speedup over `torch.no_grad()` in this run (1,035,126.5 vs 1,103,852.1
+  samples/s).
+
 ## Architecture
 
 ```mermaid
